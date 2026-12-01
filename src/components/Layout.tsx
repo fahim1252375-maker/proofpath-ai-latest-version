@@ -50,6 +50,7 @@ export function PublicHeader({
     { label: 'Opportunities', path: '/opportunities' },
     { label: 'Pathfinder', path: '/find-a-path' },
     { label: 'Verify', path: '/verify' },
+    { label: 'Fit Lab', path: '/fit-lab' },
     { label: 'How It Works', path: '/how-it-works' },
     { label: 'Compare', path: '/compare' },
     { label: 'Pricing', path: '/pricing' },
@@ -226,6 +227,16 @@ export function PublicFooter({ navigate }: { navigate: (path: string) => void })
               <li>
                 <button type="button" onClick={() => navigate('/opportunities')} className="hover:text-[#101713] dark:hover:text-[#C5F36A]">
                   Verified Directory
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => navigate('/fit-lab')} className="hover:text-[#101713] dark:hover:text-[#C5F36A]">
+                  Opportunity Fit Lab
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => navigate('/docs')} className="hover:text-[#101713] dark:hover:text-[#C5F36A]">
+                  Technical Docs
                 </button>
               </li>
             </ul>
