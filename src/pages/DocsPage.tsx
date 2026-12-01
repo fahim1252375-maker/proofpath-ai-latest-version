@@ -260,17 +260,20 @@ export function DocsPage({ navigate }: { navigate: (path: string) => void }) {
       <section id="trust" className="scroll-mt-24 space-y-6">
         <SectionHeading eyebrow="04 / TRUST, SECURITY & PRIVACY" title="Controls around the data boundaries" description="The code includes application-level protections, but automated tests are not a substitute for independent penetration testing, a production threat model, or an operational review." />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {[
+          {([
             ['Password security', 'Node.js scrypt password hashing and random session tokens.', LockKeyhole],
             ['Session protection', 'HTTP-only cookies, SameSite policy and CSRF checks on authenticated writes.', ShieldCheck],
             ['Role controls', 'Admin/moderator authorization is enforced in server routes; sensitive actions are audited.', CheckCircle2],
             ['Network boundary', 'DNS resolution checks, restricted IP rejection, pinned requests and redirect re-validation.', Network],
             ['Upload boundary', 'MIME allowlist, file magic-byte checks and a 10 MB cap; no content extraction claim.', FileCheck2],
             ['AI governance', 'External inference gates, consent checks, quotas, limited prompt input and default-off Gemini.', Sparkles],
-          ].map((item) => {
-            const Icon = item[2];
-            return <article key={item[0]} className="rounded-xl border border-[#DDE3D8] bg-white p-4 dark:border-[#29362E] dark:bg-[#141B17]"><Icon className="h-5 w-5 text-[#668A38] dark:text-[#C5F36A]" /><h3 className="mt-3 text-sm font-bold text-[#172019] dark:text-[#F7F7F0]">{item[0]}</h3><p className="mt-1 text-xs leading-5 text-[#5E6B5B] dark:text-[#A9B5A6]">{item[1]}</p></article>;
-          })}
+          ] as const).map(([title, detail, Icon]) => (
+            <article key={title} className="rounded-xl border border-[#DDE3D8] bg-white p-4 dark:border-[#29362E] dark:bg-[#141B17]">
+              <Icon className="h-5 w-5 text-[#668A38] dark:text-[#C5F36A]" />
+              <h3 className="mt-3 text-sm font-bold text-[#172019] dark:text-[#F7F7F0]">{title}</h3>
+              <p className="mt-1 text-xs leading-5 text-[#5E6B5B] dark:text-[#A9B5A6]">{detail}</p>
+            </article>
+          ))}
         </div>
       </section>
 
