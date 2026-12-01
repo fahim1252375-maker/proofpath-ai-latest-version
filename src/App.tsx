@@ -4,6 +4,8 @@ import { ErrorBoundary, SkeletonBlock, ToastContainer } from './components/ui/Co
 import { PublicFooter, PublicHeader, WorkspaceShell } from './components/Layout';
 // Route-level lazy loading keeps page-specific code out of the initial bundle.
 const AboutPage = lazy(() => import('./pages/PublicPages').then((module) => ({ default: module.AboutPage })));
+const DocsPage = lazy(() => import('./pages/DocsPage').then((module) => ({ default: module.DocsPage })));
+const FitLabPage = lazy(() => import('./pages/FitLabPage').then((module) => ({ default: module.FitLabPage })));
 const ContactPage = lazy(() => import('./pages/PublicPages').then((module) => ({ default: module.ContactPage })));
 const FeaturesPage = lazy(() => import('./pages/PublicPages').then((module) => ({ default: module.FeaturesPage })));
 const HowItWorksPage = lazy(() => import('./pages/PublicPages').then((module) => ({ default: module.HowItWorksPage })));
@@ -218,6 +220,10 @@ function AppRouter() {
   let publicContent: React.ReactNode;
   if (pathname === '/' || pathname === '') {
     publicContent = <LandingPage navigate={navigate} />;
+  } else if (pathname === '/docs') {
+    publicContent = <DocsPage navigate={navigate} />;
+  } else if (pathname === '/fit-lab') {
+    publicContent = <FitLabPage navigate={navigate} />;
   } else if (pathname === '/features') {
     publicContent = <FeaturesPage navigate={navigate} />;
   } else if (pathname === '/how-it-works') {
