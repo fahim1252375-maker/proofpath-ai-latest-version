@@ -436,7 +436,6 @@ function runMigrations(db: Database.Database): void {
 }
 
 function seedInitialData(db: Database.Database): void {
-  const isProd = process.env.NODE_ENV === 'production';
   // Seed privileged evaluation accounts only in explicit local/test environments.
   // An unset or unknown NODE_ENV must never create a publicly guessable admin account.
   const canSeedDemoAccounts = process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test';
