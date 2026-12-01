@@ -116,3 +116,31 @@ describe('public URL network boundaries', () => {
     await expect(assertSafePublicUrl('https://user:pass@example.com/')).rejects.toThrow();
   });
 });
+
+describe('demo account seeding defaults', () => {
+  it('does not create predictable demo accounts when NODE_ENV is unset or unknown', () => {
+    const previousNodeEnv = process.env.NODE_ENV;
+    try {
+      for (const nodeEnv of [undefined, 'staging']) {
+        if (nodeEnv === undefined) delete process.env.NODE_ENV;
+        else process.env.NODE_ENV = nodeEnv;
+
+        const db = initDatabase(':memory:');
+        try {
+          const users = db.prepare('SELECT COUNT(*) AS count FROM users').get() as { count: number };
+          const siteContent = db
+            .prepare("SELECT updated_by FROM site_content WHERE key = 'landing_announcement'")
+            .get() as { updated_by: string | null };
+
+          expect(users.count).toBe(0);
+          expect(siteContent.updated_by).toBeNull();
+        } finally {
+          db.close();
+        }
+      }
+    } finally {
+      if (previousNodeEnv === undefined) delete process.env.NODE_ENV;
+      else process.env.NODE_ENV = previousNodeEnv;
+    }
+  });
+});
