@@ -13,22 +13,47 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  monitor:
-    name: Check opportunity pages and deadlines
+  configuration:
+    name: Check monitoring configuration
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    outputs:
+      configured: ${{ steps.check.outputs.configured }}
     steps:
-      - name: Run scheduled monitoring when configured
+      - name: Check required repository settings
+        id: check
         env:
           MONITORING_CRON_SECRET: ${{ secrets.MONITORING_CRON_SECRET }}
           MONITOR_URL: ${{ vars.MONITOR_URL }}
         shell: bash
         run: |
           if [ -z "$MONITORING_CRON_SECRET" ] || [ "${#MONITORING_CRON_SECRET}" -lt 32 ] || [ -z "$MONITOR_URL" ]; then
-            echo "::warning::Monitoring skipped. Configure MONITORING_CRON_SECRET and the repository variable MONITOR_URL for a dedicated monitoring-enabled service."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Monitoring was not run. Configure MONITORING_CRON_SECRET and MONITOR_URL for a dedicated monitoring-enabled service."
+            {
+              echo "## Opportunity monitoring not run"
+              echo ""
+              echo "The scheduled check was skipped because MONITORING_CRON_SECRET or MONITOR_URL is missing/invalid."
+              echo "Configure both only for a dedicated writable service. Do not point this workflow at the read-only public demo."
+            } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
 
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+
+  monitor:
+    name: Check opportunity pages and deadlines
+    needs: configuration
+    if: needs.configuration.outputs.configured == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Call the configured monitoring service
+        env:
+          MONITORING_CRON_SECRET: ${{ secrets.MONITORING_CRON_SECRET }}
+          MONITOR_URL: ${{ vars.MONITOR_URL }}
+        shell: bash
+        run: |
+          MONITOR_URL="${MONITOR_URL%/}"
           case "$MONITOR_URL" in
             https://*) ;;
             *) echo "::error::MONITOR_URL must use HTTPS."; exit 1 ;;
