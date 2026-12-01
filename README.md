@@ -37,6 +37,14 @@ The connected Render service currently points to the existing `main` branch.
 This candidate has **not** been deployed to that service, and no new public
 service has been created by this release preparation.
 
+## Judge-ready technical showcase
+
+- **Live technical docs:** `/docs` — architecture, data lifecycle, trust boundaries, runtime health, AI provider policy, and explicit implementation gaps.
+- **Interactive Fit Lab:** `/fit-lab` — browser-only, explainable eligibility demonstration using a clearly fictional sample case. It does not save or upload profile inputs.
+- **Engineering notes:** [Data Lifecycle](./docs/DATA_LIFECYCLE.md) and [Runtime Prompt Library](./docs/AI_PROMPT_LIBRARY.md).
+
+The Fit Lab sample is not a real scholarship and must not be represented as a live opportunity. Live opportunity decisions must use the authorized published catalogue and the provider's current official rules.
+
 ## Architecture Overview
 
 - **Frontend**: React 19, TypeScript, Tailwind CSS v4 (Warm Ivory / Deep Ink / Electric Lime editorial palette with Light & Dark modes), Lucide icons, client-side PDF export (`jspdf`).
