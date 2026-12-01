@@ -128,7 +128,7 @@ function RuntimeHealth() {
       <div className="mt-4 flex flex-wrap gap-2">
         <span className="rounded-lg border border-[#344339] px-3 py-2 text-[11px] text-[#C4CEC0]">Database: {health?.database || 'unknown'}</span>
         <span className="rounded-lg border border-[#344339] px-3 py-2 text-[11px] text-[#C4CEC0]">Demo mode: {health?.demoMode === undefined ? 'unknown' : health.demoMode ? 'read-only' : 'off'}</span>
-        <span className="rounded-lg border border-[#344339] px-3 py-2 text-[11px] text-[#C4CEC0]">External AI ready: {health?.aiEnabled === undefined ? 'unknown' : health.aiEnabled ? 'yes' : 'no'}</span>
+        <span className="rounded-lg border border-[#344339] px-3 py-2 text-[11px] text-[#C4CEC0]">Gemini ready: {health?.aiEnabled === undefined ? 'unknown' : health.aiEnabled ? 'yes' : 'no'}</span>
         {checkedAt && <span className="rounded-lg border border-[#344339] px-3 py-2 text-[11px] text-[#A9B5A6]">Checked: {checkedAt}</span>}
       </div>
       <p className="mt-3 flex items-start gap-2 text-[10px] leading-5 text-[#92A08E]"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0" /> A successful health response confirms that the API and database check responded at this moment. It does not prove persistent storage, backup readiness, or complete production security.</p>
