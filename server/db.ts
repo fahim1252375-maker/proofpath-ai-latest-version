@@ -437,10 +437,13 @@ function runMigrations(db: Database.Database): void {
 
 function seedInitialData(db: Database.Database): void {
   const isProd = process.env.NODE_ENV === 'production';
+  // Seed privileged evaluation accounts only in explicit local/test environments.
+  // An unset or unknown NODE_ENV must never create a publicly guessable admin account.
+  const canSeedDemoAccounts = process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test';
   const userCount = (db.prepare('SELECT COUNT(*) as c FROM users').get() as { c: number }).c;
   const now = new Date().toISOString();
 
-  if (userCount === 0 && !isProd) {
+  if (userCount === 0 && canSeedDemoAccounts) {
     const insertUser = db.prepare(`
       INSERT INTO users (id, email, password_hash, full_name, role, avatar_url, is_active, preferred_language, created_at, updated_at)
       VALUES (?, ?, ?, ?, ?, ?, 1, 'en', ?, ?)
@@ -524,7 +527,7 @@ function seedInitialData(db: Database.Database): void {
           'Explore scholarship records, review submitted opportunity details, and plan applications with eligibility checks tied to your ProofPath profile.',
         trustBanner: 'Local reviews show limitations and flag details that need confirmation with the provider.',
       }),
-      isProd ? null : 'usr_admin_demo',
+      canSeedDemoAccounts ? 'usr_admin_demo' : null,
       now
     );
   }
