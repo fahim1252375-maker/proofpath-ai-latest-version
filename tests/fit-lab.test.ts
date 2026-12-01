@@ -37,14 +37,14 @@ describe('local opportunity fit lab', () => {
     const profile: FitLabInput = {
       ...EMPTY_FIT_LAB_INPUT,
       educationLevel: 'undergraduate',
-      gpa: 4,
+      gpa: 3.9,
       gpaScale: 5,
     };
     const result = evaluateFitLab(profile);
     const gpa = result.criteria.find((item) => item.id === 'gpa');
 
     expect(gpa?.status).toBe('unmet');
-    expect(gpa?.detail).toContain('3.20/4.00');
+    expect(gpa?.detail).toContain('3.12/4.00');
   });
 
   it('does not silently convert non-IELTS scores into IELTS scores', () => {
