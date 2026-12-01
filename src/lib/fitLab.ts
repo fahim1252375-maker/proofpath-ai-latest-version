@@ -83,8 +83,7 @@ export function evaluateFitLab(input: FitLabInput): FitLabEvaluation {
     });
   }
 
-  const gpaIsValid = validNumber(input.gpa, 0, input.gpaScale);
-  if (!gpaIsValid) {
+  if (!validNumber(input.gpa, 0, input.gpaScale)) {
     criteria.push({
       id: 'gpa',
       label: 'Academic GPA',
@@ -92,9 +91,10 @@ export function evaluateFitLab(input: FitLabInput): FitLabEvaluation {
       detail: 'Enter a valid GPA and its grading scale. Missing values are not treated as a pass.',
     });
   } else {
+    const gpa = input.gpa;
     const normalizedGpa = input.gpaScale === 4
-      ? input.gpa
-      : Number(((input.gpa / 5) * 4).toFixed(2));
+      ? gpa
+      : Number(((gpa / 5) * 4).toFixed(2));
     const minimum = FIT_LAB_CASE.minimumGpaOnFourPointScale;
     criteria.push({
       id: 'gpa',
