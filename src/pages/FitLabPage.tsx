@@ -46,9 +46,9 @@ export function FitLabPage({ navigate }: { navigate: (path: string) => void }) {
   const [input, setInput] = useState<FitLabInput>(EMPTY_FIT_LAB_INPUT);
   const result = useMemo(() => evaluateFitLab(input), [input]);
 
-  const update = <K extends keyof FitLabInput>(key: K, value: FitLabInput[K]) => {
+  function update<K extends keyof FitLabInput>(key: K, value: FitLabInput[K]) {
     setInput((previous) => ({ ...previous, [key]: value }));
-  };
+  }
 
   const fillExample = () => {
     setInput({
