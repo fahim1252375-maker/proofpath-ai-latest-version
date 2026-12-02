@@ -80,6 +80,7 @@ function riskFor(daysRemaining: number): DeadlineRisk {
 
 function nextAction(application: ApplicationItem, pendingChecklist: number, missingDocuments: number, daysRemaining: number): string {
   if (daysRemaining < 0) return 'Deadline has passed. Check the official provider page for late-submission rules before taking action.';
+  if (application.checklist.length === 0 && application.documents.length === 0) return 'Confirm the official requirements and add the required preparation checklist.';
   if (missingDocuments > 0) return 'Review ' + missingDocuments + ' document' + (missingDocuments === 1 ? '' : 's') + ' still marked as not ready.';
   if (pendingChecklist > 0) return 'Complete the ' + pendingChecklist + ' remaining checklist step' + (pendingChecklist === 1 ? '' : 's') + '.';
   if (application.status === 'researching') return 'Confirm the official requirements and move this application into preparation.';
