@@ -155,6 +155,16 @@ export function PublicHeader({
             {PUBLIC_DEMO_MODE ? 'Demo Preview' : user ? 'Workspace' : 'Sign In'}
           </button>
 
+          {!PUBLIC_DEMO_MODE && !user && (
+            <button
+              type="button"
+              onClick={() => handleNav('/register')}
+              className="hidden rounded-lg border border-[#C5F36A] bg-[#C5F36A] px-4 py-2 text-sm font-semibold text-[#101713] transition-colors hover:bg-[#B5E458] whitespace-nowrap shrink-0 lg:inline-flex"
+            >
+              Create Account
+            </button>
+          )}
+
           <button
             type="button"
             ref={mobileTriggerRef}
@@ -196,6 +206,15 @@ export function PublicHeader({
             >
               {PUBLIC_DEMO_MODE ? 'Demo Preview' : user ? 'Open Workspace' : 'Sign In'}
             </button>
+            {!PUBLIC_DEMO_MODE && !user && (
+              <button
+                type="button"
+                onClick={() => handleNav('/register')}
+                className="rounded-lg border border-[#C5F36A] bg-[#C5F36A] px-4 py-2.5 text-center text-sm font-semibold text-[#101713]"
+              >
+                Create Account
+              </button>
+            )}
           </div>
         </div>
       )}
