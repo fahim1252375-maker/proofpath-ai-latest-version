@@ -1,38 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ProofPathLandingPage } from './ProofPathLandingPage';
 import {
-  ArrowRight,
-  Bot,
   Check,
-  Compass,
   ExternalLink,
-  FileCheck2,
   Github,
-  GitCompareArrows,
   Kanban,
   Linkedin,
   ShieldAlert,
-  ShieldCheck,
-  UserCheck,
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
-import type { OpportunityItem, VerificationReport } from '../types';
-import { Reveal, VerificationStatusTag } from '../components/ui/Common';
-import evidenceAuditImage from '../assets/images/feature_evidence_audit_1794640632183.jpg';
-
-interface PublicStats {
-  verifiedOpportunities: number;
-  totalOpportunities: number;
-  verificationReports: number;
-  countriesCovered: number;
-  communityReports: number;
-  announcement: {
-    headline: string;
-    subheadline: string;
-    trustBanner: string;
-  } | null;
-}
 
 export function DemoAccessPage({ navigate }: { navigate: (path: string) => void }) {
   return (
