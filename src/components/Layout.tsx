@@ -995,11 +995,11 @@ export function WorkspaceShell({
         <button
           type="button"
           onClick={() => navigate('/dashboard/assistant')}
-          aria-label="Open JARVIS student advisor"
+          aria-label="Open ProofPath AI Advisor"
           className="jarvis-launcher fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-[#C5F36A]/50 bg-[#101713] p-2 text-[#C5F36A] shadow-xl shadow-[#101713]/30 transition-transform hover:-translate-y-1 focus-visible:outline-offset-4 sm:bottom-6 sm:right-6 sm:pl-2 sm:pr-4"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C5F36A]/50 bg-[#1D2520] text-[#C5F36A] shadow-[inset_0_0_12px_rgba(197,243,106,0.2)]"><Bot className="h-5 w-5" /></span>
-          <span className="hidden text-xs font-semibold sm:inline">Ask JARVIS</span>
+          <span className="hidden text-xs font-semibold sm:inline">Ask AI Advisor</span>
         </button>
       )}
     </div>
