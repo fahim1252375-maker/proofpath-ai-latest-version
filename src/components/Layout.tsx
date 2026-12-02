@@ -35,6 +35,25 @@ const PUBLIC_DEMO_MODE =
   import.meta.env.VITE_DEMO_MODE === 'true' ||
   (import.meta.env.PROD && import.meta.env.VITE_DEMO_MODE !== 'false');
 
+const JUDGE_SANDBOX_MODE = import.meta.env.VITE_JUDGE_SANDBOX === 'true';
+
+function JudgeSandboxNotice() {
+  if (!JUDGE_SANDBOX_MODE) return null;
+
+  return (
+    <div role="status" className="relative z-40 border-b border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-xs sm:px-6 lg:px-8">
+        <span className="rounded bg-amber-200 px-2 py-0.5 font-mono font-bold tracking-wide text-amber-950 dark:bg-amber-900 dark:text-amber-100">
+          JUDGE SANDBOX
+        </span>
+        <p className="min-w-0 flex-1 leading-relaxed">
+          Use fictional test data only. Do not enter real personal information or upload real documents. This free demo may reset stored data.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function PublicHeader({
   currentPath,
   navigate,
@@ -91,7 +110,9 @@ export function PublicHeader({
   }, [mobileOpen]);
 
   return (
-    <header className="pp-public-header sticky top-0 z-40 border-b border-[#E4E8E0] bg-[#F7F7F0]/95 backdrop-blur-sm dark:border-[#232D27] dark:bg-[#0C110E]/95">
+    <>
+      <JudgeSandboxNotice />
+      <header className="pp-public-header sticky top-0 z-40 border-b border-[#E4E8E0] bg-[#F7F7F0]/95 backdrop-blur-sm dark:border-[#232D27] dark:bg-[#0C110E]/95">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Brand Wordmark */}
         <button
@@ -178,7 +199,8 @@ export function PublicHeader({
           </div>
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 }
 
@@ -634,6 +656,7 @@ export function WorkspaceShell({
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
+        <JudgeSandboxNotice />
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E4E8E0] bg-white/95 px-4 backdrop-blur-sm sm:px-6 dark:border-[#232D27] dark:bg-[#141B17]/95">
           <div className="flex min-w-0 items-center gap-3">
             <button
