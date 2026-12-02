@@ -542,7 +542,7 @@ export function AssistantPage({
         <div className="flex min-w-0 items-center gap-4">
           <JarvisOrb size="lg" active={sending} />
           <div className="min-w-0">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C5F36A]">JARVIS · advisory core</p>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C5F36A]">PROOFPATH · ADVISORY CORE</p>
             <p className="mt-1 text-sm font-semibold">
               {providerPreference === 'guided' ? 'Deterministic ProofPath guidance'
                 : providerPreference === 'gemini' ? 'Gemini Free, with consent and operator limits'
@@ -736,7 +736,7 @@ export function AssistantPage({
                           {m.provider === 'ollama' ? 'Ollama · local model'
                             : m.provider === 'openjarvis' ? 'OpenJarvis · local API'
                             : m.provider === 'gemini' || m.responseMode === 'gemini' ? 'Gemini Free · local checks'
-                            : 'ProofPath JARVIS response'}
+                            : 'ProofPath Advisor response'}
                         </span>
                         <span className="flex items-center gap-1">
                           {m.role === 'assistant' && 'groundingRefs' in m && matchingSpeechVoice && (
