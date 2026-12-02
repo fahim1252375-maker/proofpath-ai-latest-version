@@ -213,7 +213,7 @@ export function buildDeadlineCalendar(insights: DeadlineInsight[]): string {
     return [
       'BEGIN:VEVENT',
       'UID:' + icsEscape(item.application.id) + '@proofpath-ai',
-      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\\.\\d{3}/, ''),
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''),
       'DTSTART;VALUE=DATE:' + date,
       'DTEND;VALUE=DATE:' + nextDateKey(item.application.deadline),
       'SUMMARY:' + title,
