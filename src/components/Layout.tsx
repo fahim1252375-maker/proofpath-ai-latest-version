@@ -23,6 +23,7 @@ import {
   SlidersHorizontal,
   Sun,
   UserCheck,
+  CalendarClock,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -368,6 +369,7 @@ export function WorkspaceShell({
     { label: 'Compare', path: '/compare', icon: <GitCompareArrows className="h-4 w-4 shrink-0" /> },
     { label: 'Eligibility Matrix', path: '/dashboard/eligibility', icon: <UserCheck className="h-4 w-4 shrink-0" /> },
     { label: 'Applications', path: '/dashboard/applications', icon: <Kanban className="h-4 w-4 shrink-0" /> },
+    { label: 'Deadline Intelligence', path: '/dashboard/mission-control', icon: <CalendarClock className="h-4 w-4 shrink-0" /> },
     { label: 'CV Studio', path: '/dashboard/cv', icon: <FileText className="h-4 w-4 shrink-0" /> },
     { label: 'AI Advisor', path: '/dashboard/assistant', icon: <Bot className="h-4 w-4 shrink-0" /> },
     { label: 'Trust Center', path: '/dashboard/trust', icon: <ShieldCheck className="h-4 w-4 shrink-0" /> },
