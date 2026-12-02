@@ -1429,3 +1429,16 @@
 @media (prefers-reduced-motion: reduce) {
   .pp-hero-core, .pp-hero-orbit, .pp-advisor-orb { animation: none !important; }
 }
+
+.pp-advisor-workbench {
+  box-shadow: 0 12px 34px rgba(16,23,19,.045);
+}
+.pp-advisor-workflow {
+  transform-style: preserve-3d;
+}
+.pp-advisor-workflow:hover {
+  box-shadow: 0 15px 30px rgba(16,23,19,.08);
+}
+.dark .pp-advisor-workflow:hover {
+  box-shadow: 0 15px 34px rgba(0,0,0,.22);
+}
