@@ -466,10 +466,10 @@ export function AssistantPage({
             Student opportunity intelligence
           </p>
           <h1 className="mt-0.5 font-display text-2xl font-bold text-[#101713] dark:text-[#F7F7F0]">
-            JARVIS Student Advisor
+            ProofPath AI Advisor
           </h1>
           <p className="text-xs text-[#5E6B5B] dark:text-[#8C9A88]">
-            Practical guidance grounded in your saved profile, published opportunities, and application records.
+            A bilingual student strategy workspace for eligibility, opportunity planning, application preparation, and safer next steps.
           </p>
         </div>
 
@@ -508,6 +508,35 @@ export function AssistantPage({
           </button>
         </div>
       </div>
+
+      <section aria-labelledby="advisor-workflow-heading" className="pp-advisor-workbench rounded-2xl border border-[#D7DDD0] bg-white p-4 dark:border-[#344339] dark:bg-[#141B17] sm:p-5">
+        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.17em] text-[#668A38] dark:text-[#C5F36A]">STRATEGY WORKFLOWS</p>
+            <h2 id="advisor-workflow-heading" className="mt-1 font-display text-lg font-bold text-[#101713] dark:text-[#F7F7F0]">What should we work on today?</h2>
+          </div>
+          <p className="text-[11px] text-[#71806E] dark:text-[#8C9A88]">Each workflow starts a saved Advisor conversation.</p>
+        </div>
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {advisorWorkflows.map((workflow) => {
+            const Icon = workflowIcons[workflow.id];
+            return (
+              <button
+                key={workflow.id}
+                type="button"
+                disabled={sending}
+                onClick={() => handleSend(workflow.prompt)}
+                className="pp-advisor-workflow group flex min-h-[132px] flex-col items-start rounded-xl border border-[#E4E8E0] bg-[#FBFCF8] p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#A7BC91] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#2C3730] dark:bg-[#0C110E] dark:hover:border-[#C5F36A]/50"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#DCE5D3] bg-[#EAF2DF] text-[#344F2D] group-hover:border-[#C5F36A] dark:border-[#354139] dark:bg-[#263329] dark:text-[#C5F36A]"><Icon className="h-4 w-4" /></span>
+                <span className="mt-3 text-sm font-bold text-[#101713] dark:text-[#F7F7F0]">{workflow.title}</span>
+                <span className="mt-1 text-xs leading-relaxed text-[#71806E] dark:text-[#9EAD9B]">{workflow.description}</span>
+                <span className="mt-auto pt-3 font-mono text-[9px] font-bold uppercase tracking-[0.13em] text-[#668A38] dark:text-[#C5F36A]">Start workflow →</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       <section className="jarvis-console flex flex-col gap-4 rounded-2xl border border-[#344339] bg-[#101713] p-4 text-[#F7F7F0] shadow-xl shadow-[#101713]/10 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex min-w-0 items-center gap-4">
@@ -668,47 +697,6 @@ export function AssistantPage({
                       : 'Ask about opportunity authenticity, eligibility gaps, or application preparation in English or বাংলা.'
                   }
                 />
-                <section aria-labelledby="advisor-studio-heading" className="space-y-3">
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#71806E] dark:text-[#C5F36A]">
-                        Guided AI workflows
-                      </p>
-                      <h3 id="advisor-studio-heading" className="font-display text-base font-bold text-[#101713] dark:text-[#F7F7F0]">
-                        {language === 'bn' ? 'Strategy Studio' : 'Strategy Studio'}
-                      </h3>
-                    </div>
-                    <p className="text-[11px] text-[#71806E] dark:text-[#8C9A88]">
-                      {language === 'bn' ? 'আপনার বর্তমান প্রোফাইল ও উপলব্ধ রেকর্ড ব্যবহার করে' : 'Uses your profile and available records'}
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {advisorWorkflows.map((workflow) => {
-                      const Icon = workflowIcons[workflow.id];
-                      return (
-                        <button
-                          key={workflow.id}
-                          type="button"
-                          disabled={sending}
-                          onClick={() => handleSend(workflow.prompt)}
-                          className="group flex min-h-[124px] items-start gap-3 rounded-xl border border-[#E4E8E0] bg-[#FBFBF7] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A6B98F] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#2C3730] dark:bg-[#101713] dark:hover:border-[#C5F36A]/60"
-                        >
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E4E8E0] bg-white text-[#243329] transition-colors group-hover:border-[#C5F36A] group-hover:bg-[#C5F36A]/20 dark:border-[#354139] dark:bg-[#1D2520] dark:text-[#C5F36A]">
-                            <Icon className="h-4 w-4" aria-hidden="true" />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-sm font-semibold text-[#101713] dark:text-[#F7F7F0]">{workflow.title}</span>
-                            <span className="mt-1 block text-xs leading-relaxed text-[#71806E] dark:text-[#9EAD9B]">{workflow.description}</span>
-                            <span className="mt-3 inline-flex items-center text-[10px] font-semibold uppercase tracking-wider text-[#5E6B5B] group-hover:text-[#101713] dark:text-[#C5F36A] dark:group-hover:text-[#F7F7F0]">
-                              {language === 'bn' ? 'Workflow শুরু করুন' : 'Start workflow'} <span className="ml-1" aria-hidden="true">→</span>
-                            </span>
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </section>
-
                 <section aria-labelledby="quick-question-heading" className="space-y-2">
                   <h3 id="quick-question-heading" className="text-[11px] font-semibold text-[#71806E] dark:text-[#8C9A88]">
                     {language === 'bn' ? 'অথবা দ্রুত একটি প্রশ্ন করুন' : 'Or start with a quick question'}
