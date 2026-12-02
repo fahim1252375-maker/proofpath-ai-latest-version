@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   Bot,
   CalendarDays,
-  CheckCircle2,
   Compass,
   FileCheck2,
   FileText,
@@ -13,18 +12,15 @@ import {
   GraduationCap,
   Layers3,
   LockKeyhole,
-  Radar,
   Search,
   ShieldAlert,
   ShieldCheck,
-  Sparkles,
-  Target,
   UserCheck,
   Workflow,
 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
-import type { OpportunityItem, VerificationReport } from '../types';
+import type { OpportunityItem } from '../types';
 import { VerificationStatusTag } from '../components/ui/Common';
 
 interface PublicStats {
