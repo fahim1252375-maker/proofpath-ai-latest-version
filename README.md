@@ -37,6 +37,16 @@ The connected Render service currently points to the existing `main` branch.
 This candidate has **not** been deployed to that service, and no new public
 service has been created by this release preparation.
 
+## Deadline Intelligence
+
+The authenticated workspace includes a deadline command center at `/dashboard/mission-control`.
+
+- Rule-based urgency ranking from days remaining, saved priority, and incomplete preparation.
+- Collision alerts for active application deadlines within two days.
+- Seven-day deadline workload view.
+- CSV action-plan and iCalendar (`.ics`) exports.
+- Unknown preparation remains "not assessed" when no checklist/documents exist; the risk score is a scheduling aid, never an admission/funding probability.
+
 ## Judge-ready technical showcase
 
 - **Live technical docs:** `/docs` — architecture, data lifecycle, trust boundaries, runtime health, AI provider policy, and explicit implementation gaps.
