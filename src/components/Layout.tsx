@@ -35,6 +35,25 @@ const PUBLIC_DEMO_MODE =
   import.meta.env.VITE_DEMO_MODE === 'true' ||
   (import.meta.env.PROD && import.meta.env.VITE_DEMO_MODE !== 'false');
 
+const JUDGE_SANDBOX_MODE = import.meta.env.VITE_JUDGE_SANDBOX === 'true';
+
+function JudgeSandboxNotice() {
+  if (!JUDGE_SANDBOX_MODE) return null;
+
+  return (
+    <div role="status" className="relative z-40 border-b border-amber-300 bg-amber-50 text-amber-950 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-xs sm:px-6 lg:px-8">
+        <span className="rounded bg-amber-200 px-2 py-0.5 font-mono font-bold tracking-wide text-amber-950 dark:bg-amber-900 dark:text-amber-100">
+          JUDGE SANDBOX
+        </span>
+        <p className="min-w-0 flex-1 leading-relaxed">
+          Sample data only · Do not enter real personal information or upload real documents. This free demo may reset stored data.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export function PublicHeader({
   currentPath,
   navigate,
@@ -91,7 +110,9 @@ export function PublicHeader({
   }, [mobileOpen]);
 
   return (
-    <header className="pp-public-header sticky top-0 z-40 border-b border-[#E4E8E0] bg-[#F7F7F0]/95 backdrop-blur-sm dark:border-[#232D27] dark:bg-[#0C110E]/95">
+    <>
+      <JudgeSandboxNotice />
+      <header className="pp-public-header sticky top-0 z-40 border-b border-[#E4E8E0] bg-[#F7F7F0]/95 backdrop-blur-sm dark:border-[#232D27] dark:bg-[#0C110E]/95">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Brand Wordmark */}
         <button
@@ -134,6 +155,16 @@ export function PublicHeader({
             {PUBLIC_DEMO_MODE ? 'Demo Preview' : user ? 'Workspace' : 'Sign In'}
           </button>
 
+          {!PUBLIC_DEMO_MODE && !user && (
+            <button
+              type="button"
+              onClick={() => handleNav('/register')}
+              className="hidden rounded-lg border border-[#C5F36A] bg-[#C5F36A] px-4 py-2 text-sm font-semibold text-[#101713] transition-colors hover:bg-[#B5E458] whitespace-nowrap shrink-0 lg:inline-flex"
+            >
+              Create Account
+            </button>
+          )}
+
           <button
             type="button"
             ref={mobileTriggerRef}
@@ -175,10 +206,20 @@ export function PublicHeader({
             >
               {PUBLIC_DEMO_MODE ? 'Demo Preview' : user ? 'Open Workspace' : 'Sign In'}
             </button>
+            {!PUBLIC_DEMO_MODE && !user && (
+              <button
+                type="button"
+                onClick={() => handleNav('/register')}
+                className="rounded-lg border border-[#C5F36A] bg-[#C5F36A] px-4 py-2.5 text-center text-sm font-semibold text-[#101713]"
+              >
+                Create Account
+              </button>
+            )}
           </div>
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 }
 
@@ -634,6 +675,7 @@ export function WorkspaceShell({
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
+        <JudgeSandboxNotice />
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E4E8E0] bg-white/95 px-4 backdrop-blur-sm sm:px-6 dark:border-[#232D27] dark:bg-[#141B17]/95">
           <div className="flex min-w-0 items-center gap-3">
             <button
@@ -953,11 +995,11 @@ export function WorkspaceShell({
         <button
           type="button"
           onClick={() => navigate('/dashboard/assistant')}
-          aria-label="Open JARVIS student advisor"
+          aria-label="Open ProofPath AI Advisor"
           className="jarvis-launcher fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-[#C5F36A]/50 bg-[#101713] p-2 text-[#C5F36A] shadow-xl shadow-[#101713]/30 transition-transform hover:-translate-y-1 focus-visible:outline-offset-4 sm:bottom-6 sm:right-6 sm:pl-2 sm:pr-4"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C5F36A]/50 bg-[#1D2520] text-[#C5F36A] shadow-[inset_0_0_12px_rgba(197,243,106,0.2)]"><Bot className="h-5 w-5" /></span>
-          <span className="hidden text-xs font-semibold sm:inline">Ask JARVIS</span>
+          <span className="hidden text-xs font-semibold sm:inline">Ask AI Advisor</span>
         </button>
       )}
     </div>
