@@ -37,6 +37,24 @@ The connected Render service currently points to the existing `main` branch.
 This candidate has **not** been deployed to that service, and no new public
 service has been created by this release preparation.
 
+## Deadline Intelligence
+
+The authenticated workspace includes a deadline command center at `/dashboard/mission-control`.
+
+- Rule-based urgency ranking from days remaining, saved priority, and incomplete preparation.
+- Collision alerts for active application deadlines within two days.
+- Seven-day deadline workload view.
+- CSV action-plan and iCalendar (`.ics`) exports.
+- Unknown preparation remains "not assessed" when no checklist/documents exist; the risk score is a scheduling aid, never an admission/funding probability.
+
+## Judge-ready technical showcase
+
+- **Live technical docs:** `/docs` — architecture, data lifecycle, trust boundaries, runtime health, AI provider policy, and explicit implementation gaps.
+- **Interactive Fit Lab:** `/fit-lab` — browser-only, explainable eligibility demonstration using a clearly fictional sample case. It does not save or upload profile inputs.
+- **Engineering notes:** [Data Lifecycle](./docs/DATA_LIFECYCLE.md) and [Runtime Prompt Library](./docs/AI_PROMPT_LIBRARY.md).
+
+The Fit Lab sample is not a real scholarship and must not be represented as a live opportunity. Live opportunity decisions must use the authorized published catalogue and the provider's current official rules.
+
 ## Architecture Overview
 
 - **Frontend**: React 19, TypeScript, Tailwind CSS v4 (Warm Ivory / Deep Ink / Electric Lime editorial palette with Light & Dark modes), Lucide icons, client-side PDF export (`jspdf`).
@@ -64,7 +82,7 @@ SQLite persists to `DB_PATH` (defaults to `./data/proofpath.db` in development).
 
 ### Development Evaluation Accounts
 
-Demo accounts are created only when `NODE_ENV !== 'production'` and are blocked from signing in in production. The application does not seed opportunity listings or verification reports; add and review real records through the authorized workflow.
+Demo evaluation accounts are seeded only when `NODE_ENV` is explicitly set to `development` or `test`; an unset or unknown environment does not create predictable accounts. They are blocked from signing in in production. The application does not seed opportunity listings or verification reports; add and review real records through the authorized workflow.
 - **Student**: `student@proofpath.ai` / `Student@2026!`
 - **Moderator**: `moderator@proofpath.ai` / `Moderator@2026!`
 - **Admin**: `admin@proofpath.ai` / `Admin@2026!`
@@ -140,14 +158,16 @@ The trust layer adds the following capabilities:
 
 ### Scheduled monitoring setup
 
-The workflow in `.github/workflows/opportunity-monitor.yml` is a GitHub Actions scheduler that runs every six hours and can also be started manually. It calls the authenticated internal endpoint on the Render service.
+The workflow in `.github/workflows/opportunity-monitor.yml` is scheduled every six hours and can also be started manually. It calls the authenticated internal endpoint only when both GitHub settings are present. Missing configuration now produces an explicit **skipped monitor job** and a workflow summary; it must not be interpreted as a successful monitoring check.
 
 1. Generate a random secret with at least 32 characters.
 2. Add it in GitHub: **Repository → Settings → Secrets and variables → Actions → New repository secret**, named `MONITORING_CRON_SECRET`.
-3. Add the same value in Render: **proofpath-ai-demo → Environment**, also named `MONITORING_CRON_SECRET`.
-4. Deploy the branch after review and merge, then use **Actions → Opportunity monitoring → Run workflow** to test it.
+3. Configure the matching `MONITORING_CRON_SECRET` environment variable on a **separate, specifically reviewed monitoring-enabled service**.
+4. Add a GitHub repository variable named `MONITOR_URL` under **Repository → Settings → Secrets and variables → Actions → Variables**. Its value must be that dedicated service's HTTPS base URL, without a trailing slash (for example, `https://your-monitor-service.example`).
+5. Do **not** point `MONITOR_URL` at the existing `proofpath-ai-demo` service or any read-only public demo. Public demo mode rejects all POST requests, including the monitoring trigger. A monitoring-enabled production service requires `NODE_ENV=production`, an explicitly reviewed `DEMO_MODE=false`, a strong `SESSION_SECRET`, and an absolute `DB_PATH` on durable storage; validate its persistence and access controls before enabling the scheduler.
+6. After the dedicated service and both GitHub settings are verified, use **Actions → Opportunity monitoring → Run workflow** to test it.
 
-The endpoint rejects requests when the secret is missing or invalid. The workflow does not print the secret to its logs.
+The workflow passes the secret in an authorization header and does not print its value in logs. If no dedicated monitoring-enabled service exists yet, leave these settings unset; the workflow will visibly skip the monitor job rather than reporting the check as completed.
 
 ### Deployment and persistence limitations
 
