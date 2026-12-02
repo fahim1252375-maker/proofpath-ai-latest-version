@@ -47,7 +47,7 @@ function JudgeSandboxNotice() {
           JUDGE SANDBOX
         </span>
         <p className="min-w-0 flex-1 leading-relaxed">
-          Use fictional test data only. Do not enter real personal information or upload real documents. This free demo may reset stored data.
+          Sample data only · Do not enter real personal information or upload real documents. This free demo may reset stored data.
         </p>
       </div>
     </div>
