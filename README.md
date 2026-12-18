@@ -1,3 +1,5 @@
+> **Earlier release candidate:** This repository preserves the ProofPath AI 4.0 read-only candidate. Its existing README notes that it was not the code served by the connected Render deployment. Current active development is maintained in [ProofPath AI — current repository](https://github.com/fahim1252375-maker/proofpath-ai-next-v19) on the `codex/v9-completion-20261208` branch. No deployment or data migration is implied.
+
 <div align="center">
 
 <img src="./assets/brand/project-banner.svg" width="100%" alt="proofpath-ai project header" />
